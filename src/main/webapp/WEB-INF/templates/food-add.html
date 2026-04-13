@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Thêm Món Ăn Mới (Bài 4)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: inline-block; width: 130px; font-weight: bold; }
+        .msg-error { color: red; font-weight: bold; margin-bottom: 15px; }
+        input[type="text"], input[type="number"], select { width: 200px; padding: 5px; }
+        button { padding: 8px 15px; background-color: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #0056b3; }
+    </style>
+</head>
+<body>
+<h2>Thêm Món Ăn Mới (Tự động đổi tên File)</h2>
+
+<div th:if="${error != null}" th:text="${error}" class="msg-error"></div>
+
+<form th:action="@{/merchant/food/add}" th:object="${food}" method="POST" enctype="multipart/form-data">
+
+    <div class="form-group">
+        <label>Tên món ăn:</label>
+        <input type="text" th:field="*{name}" required />
+    </div>
+
+    <div class="form-group">
+        <label>Danh mục:</label>
+        <select th:field="*{category}">
+            <option th:each="cat : ${categories}" th:value="${cat}" th:text="${cat}"></option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>Giá tiền (VNĐ):</label>
+        <input type="number" th:field="*{price}" required />
+    </div>
+
+    <div class="form-group">
+        <label>Ảnh minh họa:</label>
+        <input type="file" name="image" accept="image/*" required />
+    </div>
+
+    <button type="submit">Lưu món ăn</button>
+</form>
+</body>
+</html>
